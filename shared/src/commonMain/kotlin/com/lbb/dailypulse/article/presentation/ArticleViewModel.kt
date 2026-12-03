@@ -1,15 +1,10 @@
-package com.lbb.dailypulse.article
+package com.lbb.dailypulse.article.presentation
 
 import com.lbb.dailypulse.BaseViewModel
-import io.ktor.client.HttpClient
-import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
-import io.ktor.serialization.kotlinx.json.json
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.delay
+import com.lbb.dailypulse.article.domain.ArticleUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.Json
 
 //gére l’état et la logique de l’écran Article.
 class ArticleViewModel (
@@ -27,7 +22,7 @@ class ArticleViewModel (
     }
 
     //déclencher le chargement des articles.
-    private fun getArticle() {
+     fun getArticle(forceFetch: Boolean = false) {
         //lancer du travail asynchrone
         scope.launch {            // coroutine creee
 //            delay(1500) // suspend la coroutine pendant 1500ms
@@ -36,7 +31,7 @@ class ArticleViewModel (
                     loading = true,
                     error = null,
                 )
-                val fetchedArticles = useCase.getArticle()
+                val fetchedArticles = useCase.getArticle(forceFetch)
                 _articleState.value = _articleState.value.copy(
                     loading = false,
                     articles = fetchedArticles

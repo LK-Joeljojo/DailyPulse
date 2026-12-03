@@ -1,4 +1,4 @@
-package com.lbb.dailypulse.article
+package com.lbb.dailypulse.article.domain
 
 data class Article (
     val imageUrl : String,

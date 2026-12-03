@@ -1,4 +1,4 @@
-package com.lbb.dailypulse.article
+package com.lbb.dailypulse.article.domain
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

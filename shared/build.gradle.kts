@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidLibrary)
     kotlin("plugin.serialization") version "1.9.20"
+    alias(libs.plugins.sqlDelight)
 }
 
 kotlin {
@@ -38,16 +39,22 @@ kotlin {
             implementation(libs.kotlinx.datetime)
 
             implementation(libs.koin.core)
+            implementation(libs.sql.coroutines.extensions)
+
         }
         androidMain.dependencies {
             implementation(libs.androidx.lifecycle.viewmodel.ktx)
             // Moteur Ktor Android
             implementation(libs.ktor.client.android)
+            implementation(libs.sql.android.driver)
+
         }
         iosMain.dependencies {
 
             // Moteur Ktor iOS
             implementation(libs.ktor.client.darwin)
+            implementation(libs.sql.native.driver)
+
         }
 
         commonTest.dependencies {
@@ -65,5 +72,15 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
+    }
+}
+
+sqldelight {
+    databases {
+        create(
+            name = "DailyPulseDatabase"
+        ){
+            packageName.set("com.lbb.dailypulse.db")
+        }
     }
 }

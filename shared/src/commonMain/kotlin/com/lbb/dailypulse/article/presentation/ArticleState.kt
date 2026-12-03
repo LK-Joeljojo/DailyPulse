@@ -1,4 +1,6 @@
-package com.lbb.dailypulse.article
+package com.lbb.dailypulse.article.presentation
+
+import com.lbb.dailypulse.article.domain.Article
 
 // data class en klotin une classe qui va contenir que des donnees
 data class ArticleState (
@@ -6,6 +8,3 @@ data class ArticleState (
     val loading : Boolean = false,
     val error : String? = null
 )
-
-
-

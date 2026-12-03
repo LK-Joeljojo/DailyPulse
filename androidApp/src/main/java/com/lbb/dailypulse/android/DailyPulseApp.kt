@@ -1,6 +1,7 @@
 package com.lbb.dailypulse.android
 
 import android.app.Application
+import com.lbb.dailypulse.android.di.databaseModule
 import com.lbb.dailypulse.android.di.viewModelModule
 import com.lbb.dailypulse.di.sharedKoinModule
 import org.koin.android.ext.koin.androidContext
@@ -14,7 +15,7 @@ class DailyPulseApp : Application() {
     }
 
     private fun initKoin(){
-        val modules = sharedKoinModule + viewModelModule
+        val modules = sharedKoinModule + viewModelModule + databaseModule
 
         startKoin {
             androidContext(this@DailyPulseApp)

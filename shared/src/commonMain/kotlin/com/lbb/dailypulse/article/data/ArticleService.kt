@@ -1,5 +1,6 @@
-package com.lbb.dailypulse.article
+package com.lbb.dailypulse.article.data
 
+import com.lbb.dailypulse.article.domain.ArticleRaw
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
