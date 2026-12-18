@@ -1,8 +1,11 @@
+import java.util.Properties
+import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.STRING
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidLibrary)
     kotlin("plugin.serialization") version "1.9.20"
     alias(libs.plugins.sqlDelight)
+    id("com.codingfeline.buildkonfig") version "0.15.1"
 }
 
 kotlin {
@@ -82,5 +85,16 @@ sqldelight {
         ){
             packageName.set("com.lbb.dailypulse.db")
         }
+    }
+}
+val localProps = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
+buildkonfig {
+    packageName = "com.lbb.dailypulse"
+    defaultConfigs {
+        buildConfigField(STRING, "NEWS_API_KEY", localProps.getProperty("NEWS_API_KEY") ?: "")
     }
 }

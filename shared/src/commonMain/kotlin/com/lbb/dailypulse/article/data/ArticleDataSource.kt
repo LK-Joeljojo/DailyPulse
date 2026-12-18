@@ -12,7 +12,6 @@
 //    ): ArticleRaw = ArticleRaw(title,desc,date,url)
 package com.lbb.dailypulse.article.data
 
-import com.lbb.dailypulse.article.domain.ArticleRaw
 import com.lbb.dailypulse.db.DailyPulseDatabase
 
 class ArticleDataSources(

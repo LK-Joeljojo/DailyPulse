@@ -1,6 +1,5 @@
 package com.lbb.dailypulse.article.data
 
-import com.lbb.dailypulse.article.domain.ArticleRaw
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

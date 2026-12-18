@@ -15,3 +15,21 @@ FROM Article;
 
 removeAllArticles:
 DELETE FROM Article;
+
+CREATE TABLE Source (
+    name TEXT,
+    desc TEXT,
+    language TEXT,
+    country TEXT
+);
+
+insertSource:
+INSERT INTO Source(name, desc, language, country)
+VALUES(?,?,?,?);
+
+selectAllSource:
+SELECT Source.*
+FROM Source;
+
+removeAllSource:
+DELETE FROM Source;
